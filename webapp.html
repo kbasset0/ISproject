@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>Sidequest Saturday | Fun plans with friends</title>
+  <style>
+    :root { color-scheme: light; --ink:#282c28; --muted:#777c71; --paper:#f6f2e9; --card:#fffdf7; --green:#38644e; --lime:#dce99e; --orange:#ef9c72; --line:#e8e2d6; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button { font:inherit; }
+    .wrap { max-width:1120px; margin:auto; padding:24px clamp(16px,4vw,48px) 42px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:38px; }
+    .brand { display:flex; align-items:center; gap:11px; }
+    .mark { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--green); color:#fff; font-size:22px; }
+    .brand strong { font-size:13px; letter-spacing:.1em; }
+    .brand small { display:block; color:var(--muted); font-size:11px; }
+    .nav-note { color:var(--muted); font-size:12px; }
+    .hero { max-width:700px; margin:0 auto 30px; text-align:center; }
+    .eyebrow { display:inline-block; padding:6px 11px; border:1px solid #dce5c2; border-radius:99px; background:#eff3dc; color:#4d6b48; font-size:10px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+    h1 { margin:14px 0 9px; font-size:clamp(40px,7vw,68px); line-height:1; letter-spacing:-.055em; }
+    h1 span { color:var(--green); }
+    .hero p { max-width:530px; margin:auto; color:var(--muted); }
+    .board { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(270px,.75fr); gap:16px; }
+    .main-card,.tool-card { border:1px solid var(--line); border-radius:20px; background:var(--card); box-shadow:0 12px 30px #3c33200b; }
+    .main-card { display:flex; min-height:440px; flex-direction:column; padding:clamp(20px,3vw,30px); }
+    .card-top,.tool-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .card-label,.prompt-label { color:var(--muted); font-size:10px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .time-chip { padding:6px 9px; border-radius:99px; background:#f2eee5; color:#686d62; font-size:10px; }
+    .idea-icon { display:grid; place-items:center; width:54px; height:54px; margin:28px 0 12px; border-radius:17px; background:#f4eadc; font-size:27px; }
+    .idea-title { max-width:590px; margin:0; font-size:clamp(26px,4vw,39px); line-height:1.13; letter-spacing:-.035em; }
+    .idea-copy { max-width:580px; margin:12px 0 20px; color:#646a60; }
+    .idea-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+    .tag { padding:7px 10px; border-radius:99px; background:#eff2e6; color:#4c6246; font-size:10px; }
+    .tag.orange { background:#faeee7; color:#8e573c; }
+    .tag.blue { background:#e9f1f1; color:#4d6b6d; }
+    .actions { display:flex; gap:9px; margin-top:22px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 15px; border:1px solid var(--line); border-radius:11px; background:white; color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; transition:transform .15s,background .15s; }
+    .btn:hover,.gen-btn:hover { transform:translateY(-2px); background:#f9f6ef; }
+    .btn:focus-visible,.gen-btn:focus-visible,.mix-btn:focus-visible { outline:3px solid #91b68b; outline-offset:2px; }
+    .btn.primary { border-color:var(--green); background:var(--green); color:white; }
+    .btn.primary:hover { background:#2b503d; }
+    .side { display:flex; flex-direction:column; gap:12px; }
+    .tool-card { padding:18px; }
+    .tool-head h2 { margin:0; font-size:14px; }
+    .tool-head p { margin:3px 0 0; color:var(--muted); font-size:11px; }
+    .tool-icon { font-size:20px; }
+    .generator-list { display:grid; gap:8px; margin-top:14px; }
+    .gen-btn { display:flex; align-items:center; justify-content:space-between; width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:#fffefa; text-align:left; cursor:pointer; transition:transform .15s,background .15s; }
+    .gen-btn span { display:block; color:var(--muted); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+    .gen-btn strong { display:block; margin-top:2px; font-size:13px; }
+    .gen-btn i { color:var(--green); font-size:17px; font-style:normal; }
+    .mix-card { border-color:#dce5c9; background:#eaf0dc; }
+    .mix-words { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:14px; }
+    .word-box { min-width:0; padding:8px; border:1px solid #d8e2c5; border-radius:10px; background:#f6f8ed; }
+    .word-box span { display:block; color:#77816e; font-size:8px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+    .word-box strong { display:block; overflow:hidden; margin-top:4px; color:#3f5840; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+    .mix-btn { width:100%; margin-top:10px; padding:10px; border:0; border-radius:10px; background:#526c4b; color:white; font-size:11px; font-weight:700; cursor:pointer; }
+    .mix-btn:hover { background:#3c573a; }
+    .footer { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px auto 0; color:#84877d; font-size:11px; text-align:center; }
+    .footer span { color:var(--orange); }
+    .footer a { color:var(--green); font-weight:700; text-decoration:none; }
+    .footer a:hover { text-decoration:underline; }
+    .pop { animation:pop .25s ease; }
+    @keyframes pop { from { transform:translateY(5px); opacity:.3; } to { transform:translateY(0); opacity:1; } }
+    @media(max-width:720px) { .nav { margin-bottom:27px; } .nav-note { display:none; } .board { grid-template-columns:1fr; } .main-card { min-height:400px; } .side { display:grid; grid-template-columns:1fr 1fr; align-items:start; } .mix-card { grid-column:1/-1; } }
+    @media(max-width:430px) { .side { grid-template-columns:1fr; } .mix-card { grid-column:auto; } .actions .btn { flex:1; padding:11px 8px; } .hero p { font-size:13px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="nav">
+      <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><strong>SIDEQUEST SATURDAY</strong><small>Good plans, good company</small></div></div>
+      <div class="nav-note">Made for friends, at any hour ✨</div>
+    </header>
+    <section class="hero"><div class="eyebrow">✦ Your next hangout starts here</div><h1>Sidequest <span>Saturday</span></h1><p>Need a plan? Get a fun idea for whoever is coming and whatever you are in the mood for.</p></section>
+    <section class="board" aria-label="Activity idea generator">
+      <article class="main-card" id="ideaCard" aria-live="polite">
+        <div class="card-top"><div class="card-label">Your friend-date idea</div><div class="time-chip" id="timeChip">Anytime idea</div></div>
+        <div class="idea-icon" id="ideaIcon" aria-hidden="true">🧁</div>
+        <h2 class="idea-title" id="ideaTitle">Host a tiny neighborhood bake-off</h2>
+        <p class="idea-copy" id="ideaCopy">Pick one easy recipe, split into teams, and decorate your treats. Taste-test the results and award a very unofficial golden spoon.</p>
+        <div class="idea-meta"><span class="tag" id="categoryTag">Make &amp; create</span><span class="tag orange" id="costTag">At home</span><span class="tag blue" id="peopleTag">5–10 friends</span></div>
+        <div class="actions"><button class="btn primary" id="generate" type="button">✦ Give us an idea</button><button class="btn" id="save" type="button" aria-pressed="false">♡ Save idea</button></div>
+      </article>
+      <aside class="side">
+        <section class="tool-card"><div class="tool-head"><div><h2>Make your own</h2><p>Get a word prompt for your activity.</p></div><div class="tool-icon" aria-hidden="true">🎲</div></div>
+          <div class="generator-list">
+            <button class="gen-btn" type="button" data-kind="noun"><div><span>Noun prompt</span><strong id="noun">A cardboard castle</strong></div><i aria-hidden="true">↻</i></button>
+            <button class="gen-btn" type="button" data-kind="location"><div><span>Location prompt</span><strong id="location">The nearest park</strong></div><i aria-hidden="true">↻</i></button>
+            <button class="gen-btn" type="button" data-kind="adjective"><div><span>Adjective prompt</span><strong id="adjective">Ridiculously cozy</strong></div><i aria-hidden="true">↻</i></button>
+          </div>
+        </section>
+        <section class="tool-card mix-card"><div class="tool-head"><div><h2>Your custom prompt</h2><p>Combine your words into an activity.</p></div><div class="tool-icon" aria-hidden="true">🪄</div></div>
+          <div class="mix-words"><div class="word-box"><span>Noun</span><strong id="mixNoun">A cardboard castle</strong></div><div class="word-box"><span>Where</span><strong id="mixLocation">The nearest park</strong></div><div class="word-box"><span>Vibe</span><strong id="mixAdjective">Ridiculously cozy</strong></div></div>
+          <button class="mix-btn" id="mix" type="button">✦ Create my activity</button>
+        </section>
+      </aside>
+    </section>
+    <footer class="footer"><span>♥</span> No special skills required. Just bring your people. <a href="startbootstrap-clean-blog-gh-pages/Fromscratch.html">Back to Fromscratch</a></footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+
+      const titles = [
+        'Run a dramatic nature documentary about your friend group','Stage a tiny Olympics with deeply unserious events','Start a sunset photo quest with oddly specific prompts','Recreate a movie poster using only stuff in your backpacks','Hold a very serious council to name a suspicious-looking cloud','Build the world’s least practical trail snack tower','Make up a fake band and shoot its album cover','Give each other ridiculous awards at a park picnic','Go on a Provo River Parkway side-quest bingo walk','Invent a new sport using a frisbee and absolutely no skill',
+        'Have a Y Mountain viewpoint fashion week with thrifted layers','Make a 30-second nature documentary about a bug from a distance','Host a campus statue appreciation tour with made-up biographies','Do a color hunt around downtown Provo and photograph the weirdest find','Make a group album cover at Utah Lake State Park','Have a dramatic reading of your old notes in theatrical voices','Build a tiny pebble-free nature scene from fallen leaves and sticks','Try a silent walking tour where one person narrates with gestures','Host a picnic where every snack gets a fake luxury review','Create a group handshake that takes longer than the friendship',
+        'Make a music video to a song everyone knows the wrong words to','Run a low-stakes scavenger hunt for shapes, colors, and silly signs','Hold a courtroom trial for the worst snack combination','Invent a fake campus club and design its extremely niche mascot','Have a sunset walk where everyone speaks like a nature host','Make a paper airplane championship with dramatic sports commentary','Create a tiny awards show for the most ordinary objects nearby','Do a Provo Canyon photo safari for textures and dramatic shadows','Write a three-line poem about the nearest tree, then perform it','Host a snack draft where everyone picks one surprise treat',
+        'Make a map of places your friend group would haunt as ghosts','Take turns pitching terrible ideas like enthusiastic startup founders','Have a picnic with a secret dress code revealed at the last minute','Create a fake museum exhibit from harmless objects you brought','Stage a slow-motion action scene on an open lawn','Do a dramatic reading of a restaurant menu like epic fantasy','Invent lore for a random rock without disturbing the landscape','Have a sunset cloud-ranking championship','Make a tiny outdoor runway using only your current outfits','Create a group photo that looks like an album from 2047',
+        'Try a Provo River Parkway walk with a plot twist every five minutes','Hold a debate about which bird would run the best student club','Make a 60-second commercial for a water bottle','Play tourist in your own town and take aggressively sincere photos','Create a team flag from paper and markers, then parade it around a picnic spot','Have a no-context show-and-tell with whatever is already in your bag','Invent a new constellation and tell its extremely messy origin story','Make a playlist for a fictional road trip to the moon','Host a tiny talent show where the talents must be completely useless','Do a photo challenge: capture the most main-character-looking bench',
+        'Make up a sports league for walking, with absurd commentary','Have a picnic where everyone brings one mystery snack to share','Stage a dramatic reunion between two ordinary objects','Create a group guide to surviving a fictional squirrel monarchy','Go to a public viewpoint and narrate the sunset like breaking news','Make a friendship time capsule of predictions and terrible doodles','Try a nature walk where each person gives one object a backstory','Run a campus bingo round with only kind, harmless observations','Create a fake documentary trailer about your walk','Take turns inventing increasingly specific imaginary holidays',
+        'Hold a one-minute dance break in a suitable open public space','Make a mini chalk mural on pavement where permitted','Build a blanket-fort plan on paper, then pitch it like architecture students','Have an outdoor drawing contest with your non-dominant hand','Create a group newspaper with extremely unserious headlines','Do a thrift-store outfit mood board without buying anything','Make up a new holiday and celebrate it with a snack','Host a golden-hour portrait session with over-the-top poses','Have a pun tournament judged by the least qualified friend','Create a map of the best free places to sit and talk',
+        'Go to a public garden and invent names for imaginary plant bands','Create a picnic menu for a fictional royal raccoon','Have a park bench poetry slam with made-up words','Make a Provo photo scavenger hunt for circles, reflections, and tiny details','Play rock-paper-scissors tournament with a ridiculous trophy','Turn a walk into a dramatic movie trailer narrated live','Do a sketch-and-swap where everyone draws the same view badly','Host a group weather forecast for the next five minutes','Invent a mascot for your friend group and campaign for it','Have a sunset picnic with a 3-song each playlist exchange',
+        'Make a fake travel vlog about a very ordinary block','Create a nature-inspired color palette and name every shade dramatically','Have a paper-cup-free picnic and invent a snack rating scale','Do a Provo Canyon sound safari and collect favorite ambient sounds','Run a no-running relay using only careful walking and silly poses','Make a group portrait where everyone imitates a different local bird','Create a tiny film festival of five-second clips','Hold a mock press conference about who ate the last cookie','Make a list of 20 tiny things that made today better','Invent a secret society with wholesome rules and a hand signal',
+        'Do an outdoor story circle where each person adds one chaotic sentence','Host a group photo challenge for the most cinematic puddle or shadow','Make a fake campaign poster for a friend running for Snack Mayor','Try a new-to-you public trail and turn back whenever the group wants','Hold a dramatic snack tasting with sparkling water and fancy descriptions','Create a scavenger hunt for things that look like faces without touching them','Make an imaginary restaurant menu inspired by the view','End a walk with a group recap narrated like a championship documentary','Have a low-budget field day with paper targets and gentle challenges','Pick a nearby public spot and let a coin flip choose between two safe plans'
+      ];
+      const places = ['Provo River Parkway','A public park in Provo','Downtown Provo','A campus lawn where public access is allowed','Utah Lake State Park','Provo Canyon viewpoint or trailhead'];
+      const categories = ['Beautiful nonsense','Outdoor sidequest','Friend-group lore','Snack expedition','Public-space shenanigans','Photo mission'];
+      const times = ['Whenever · 20 min','Golden hour · 45 min','Anytime · 1 hour','Afternoon · 1–2 hours'];
+      const icons = ['✦','🎨','🎲','☀️','🍓','📷','🎵','🧩','🛸','🦝'];
+      const copyBits = ['Add a ridiculous backstory and commit to the bit. Keep it kind, low-stakes, and leave the place as you found it.','Give everyone one minute to make it stranger, then vote for the most convincing version. No purchases or special gear required.','Bring water, keep the challenge friendly, and let anyone opt out or change the rules. The goal is a story you will laugh about later.','Make it feel like an important sporting event with a team name, dramatic commentary, and a completely unnecessary award.'];
+      const ideas = titles.map((title, index) => ({
+        title,
+        copy: `${title}. ${copyBits[index % copyBits.length]}`,
+        icon: icons[index % icons.length],
+        category: categories[index % categories.length],
+        place: places[index % places.length],
+        people: '5–10 friends',
+        time: times[index % times.length]
+      }));
+      const prompts = {
+        noun: ['A cardboard castle','A sock puppet band','A tiny paper crown','A snack tower','A blanket fort','A friendship bracelet','A silly team flag','A pocket-sized garden','A sidewalk mural','A homemade trophy','A compliment jar','A picnic menu'],
+        location: ['The nearest park','Your kitchen table','A cozy backyard','The library courtyard','A neighborhood sidewalk','A local farmers market','A public playground','A friend’s living room','A community garden','A nearby walking trail','A sunny porch','The town square'],
+        adjective: ['Ridiculously cozy','Wonderfully goofy','Extra colorful','Mildly dramatic','Super sparkly','Unexpectedly fancy','Lovably chaotic','Very tiny','Fantastically silly','Surprisingly peaceful','Bright and cheerful','A little mysterious']
+      };
+      const byId = id => document.getElementById(id);
+      let currentIdea = 0;
+      let saved = false;
+      const promptIndex = { noun: 0, location: 0, adjective: 0 };
+
+      function showIdea(idea, index = currentIdea) {
+        currentIdea = index;
+        byId('ideaIcon').textContent = idea.icon;
+        byId('ideaTitle').textContent = idea.title;
+        byId('ideaCopy').textContent = idea.copy;
+        byId('categoryTag').textContent = idea.category;
+        byId('costTag').textContent = idea.place;
+        byId('peopleTag').textContent = idea.people;
+        byId('timeChip').textContent = idea.time;
+        const card = byId('ideaCard');
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+        saved = false;
+        byId('save').textContent = '♡ Save idea';
+        byId('save').setAttribute('aria-pressed', 'false');
+      }
+      function randomOtherIndex(length, previous) {
+        let next = Math.floor(Math.random() * length);
+        if (length > 1 && next === previous) next = (next + 1 + Math.floor(Math.random() * (length - 1))) % length;
+        return next;
+      }
+      byId('generate').addEventListener('click', () => {
+        const next = randomOtherIndex(ideas.length, currentIdea);
+        showIdea(ideas[next], next);
+      });
+      byId('save').addEventListener('click', event => {
+        saved = !saved;
+        event.currentTarget.textContent = saved ? '♥ Saved for later' : '♡ Save idea';
+        event.currentTarget.setAttribute('aria-pressed', String(saved));
+      });
+      document.querySelectorAll('.gen-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const kind = button.dataset.kind;
+          const list = prompts[kind];
+          promptIndex[kind] = randomOtherIndex(list.length, promptIndex[kind]);
+          const value = list[promptIndex[kind]];
+          byId(kind).textContent = value;
+          byId(({ noun: 'mixNoun', location: 'mixLocation', adjective: 'mixAdjective' })[kind]).textContent = value;
+        });
+      });
+      byId('mix').addEventListener('click', () => {
+        const noun = byId('mixNoun').textContent;
+        const location = byId('mixLocation').textContent;
+        const adjective = byId('mixAdjective').textContent;
+        showIdea({
+          title: `Make ${noun.toLowerCase()} ${adjective.toLowerCase()}`,
+          copy: `Head to ${location.toLowerCase()} and make it together. Take turns adding a detail, then give your creation a very serious name.`,
+          icon: '🪄', category: 'Mash-up challenge', place: location, people: '5–10 friends', time: 'Anytime · 30 min'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
